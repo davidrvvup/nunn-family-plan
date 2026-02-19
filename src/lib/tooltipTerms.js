@@ -55,6 +55,9 @@ export const TOOLTIP_TERMS = {
   // Other
   'no-win-no-fee': "An arrangement with a solicitor where you only pay their legal fees if the case succeeds. If it doesn\u2019t win, you don\u2019t owe them anything.",
   'testatrix': "The person who made the will. \u2018Testatrix\u2019 is the traditional term for a woman; \u2018testator\u2019 for a man. It just means the will-maker.",
+  'testator': "The person who made the will. \u2018Testator\u2019 is the traditional term for a man; \u2018testatrix\u2019 for a woman. It just means the will-maker.",
+  'executrix': "The female form of \u2018executor\u2019 \u2014 the person named in a will to manage the estate. In Dad\u2019s will, Mum was named as executrix, but since she has passed away, the backup executors would step in.",
+  'transferable nil-rate band': "When one spouse dies and doesn\u2019t use their full inheritance tax allowance, the unused portion can be transferred to the surviving spouse. This means Dad may have up to double the normal tax-free threshold.",
   'residuary estate': "Everything that\u2019s left over after paying debts, funeral costs, and any specific gifts (like the sugar bowl). This is the main part of the estate.",
   'spouse exemption': "A rule that means everything passing between husband and wife is completely free from inheritance tax \u2014 no matter how much it\u2019s worth.",
   'certified copies': "Official copies of the death certificate with a special stamp. Banks, insurers, and solicitors need these \u2014 ordinary photocopies won\u2019t be accepted.",
