@@ -39,9 +39,29 @@ export default function Plan() {
     <div>
       {/* Header */}
       <div style={{ background: 'var(--navy)', color: 'white', padding: '36px 36px 28px' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 300, letterSpacing: 0.5 }}>
-          Family Bereavement Plan
-        </h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 4 }}>
+          <img
+            src="/images/mum.png"
+            alt="Jennifer Susan Nunn"
+            className="portrait-small"
+            style={{
+              width: 64, height: 64,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '2px solid rgba(255,255,255,0.5)',
+              boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
+              flexShrink: 0,
+            }}
+          />
+          <div>
+            <div style={{ fontSize: 12, opacity: 0.5, fontWeight: 400, letterSpacing: 0.3, marginBottom: 2 }}>
+              In memory of Jennifer Susan Nunn · 1949{'\u2013'}2026
+            </div>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 300, letterSpacing: 0.5, margin: 0 }}>
+              Family Bereavement Plan
+            </h1>
+          </div>
+        </div>
         <div style={{ fontSize: 14, opacity: 0.7, marginTop: 4 }}>
           Don, Dave & Rich · February 2026
         </div>

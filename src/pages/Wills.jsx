@@ -285,6 +285,28 @@ export default function Wills() {
     <div>
       {/* Header */}
       <div style={{ background: 'var(--navy)', color: 'white', padding: '36px 36px 28px' }}>
+        {activeTab === 'mum' && (
+          <div style={{ textAlign: 'center', marginBottom: 20 }}>
+            <img
+              src="/images/mum.png"
+              alt="Jennifer Susan Nunn"
+              className="portrait-large"
+              style={{
+                width: 120, height: 120,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: '2px solid rgba(255,255,255,0.7)',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
+              }}
+            />
+            <div style={{ marginTop: 10, fontSize: 15, fontWeight: 400, letterSpacing: 0.3, opacity: 0.9 }}>
+              Jennifer Susan Nunn
+            </div>
+            <div style={{ fontSize: 13, opacity: 0.55, marginTop: 2, fontWeight: 300 }}>
+              1949 {'\u2013'} 2026
+            </div>
+          </div>
+        )}
         <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 300, letterSpacing: 0.5 }}>
           {header.title}
         </h1>
@@ -313,8 +335,31 @@ export default function Wills() {
         )}
       </div>
 
+      {/* Download button */}
+      <div style={{ padding: '20px 36px 0', textAlign: 'center' }} className="no-print">
+        <a
+          href="/both-wills-summary.docx"
+          download
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            padding: '12px 24px',
+            background: 'var(--navy)', color: 'white',
+            borderRadius: 'var(--radius)', fontSize: 15, fontWeight: 600,
+            textDecoration: 'none', fontFamily: 'var(--font-body)',
+            transition: 'opacity 0.2s',
+          }}
+          onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
+          onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+        >
+          {'\uD83D\uDCC4'} Download Full Summary (Word Doc)
+        </a>
+        <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 10, lineHeight: 1.5 }}>
+          A printable version of everything on this page — handy for Dad to read offline or share with a solicitor.
+        </div>
+      </div>
+
       {/* Tab bar */}
-      <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', overflow: 'auto' }} className="no-print">
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', overflow: 'auto', marginTop: 20 }} className="no-print">
         {TABS.map(tab => {
           const isActive = activeTab === tab.id
           return (
