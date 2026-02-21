@@ -1,6 +1,7 @@
 import { Routes, Route, NavLink, useLocation } from 'react-router-dom'
 import Plan from './pages/Plan'
 import Wills from './pages/Wills'
+import Documents from './pages/Documents'
 import Memorial from './pages/Memorial'
 
 const navStyle = {
@@ -45,6 +46,9 @@ export default function App() {
         <NavLink to="/wills" style={({ isActive }) => isActive ? linkActive : linkBase}>
           Wills
         </NavLink>
+        <NavLink to="/documents" style={({ isActive }) => isActive ? linkActive : linkBase}>
+          {'\uD83D\uDCC1'} Docs
+        </NavLink>
         {/* <NavLink to="/memorial" style={({ isActive }) => isActive ? linkActive : linkBase}>
           Memorial
         </NavLink> */}
@@ -52,6 +56,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Plan />} />
         <Route path="/wills" element={<Wills />} />
+        <Route path="/documents" element={<Documents />} />
         <Route path="/memorial" element={<Memorial />} />
       </Routes>
     </div>
