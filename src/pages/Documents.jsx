@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DOCUMENT_CATEGORIES, DOCUMENTS } from '../lib/documentsData'
+import { DOCUMENT_CATEGORIES, DOCUMENTS, REFERENCE_NUMBERS } from '../lib/documentsData'
 
 function DocumentCard({ doc }) {
   const [lightbox, setLightbox] = useState(false)
@@ -155,6 +155,190 @@ function DocumentCard({ doc }) {
   )
 }
 
+function CopyButton({ text }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(text.replace(/\s+/g, ' ').trim())
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
+  return (
+    <button
+      onClick={handleCopy}
+      title="Copy to clipboard"
+      style={{
+        background: copied ? '#16a34a' : 'rgba(0,0,0,0.06)',
+        border: 'none',
+        borderRadius: 'var(--radius-sm)',
+        padding: '4px 10px',
+        fontSize: 12,
+        fontWeight: 600,
+        color: copied ? 'white' : 'var(--text-muted)',
+        cursor: 'pointer',
+        fontFamily: 'var(--font-body)',
+        transition: 'all 0.15s ease',
+        whiteSpace: 'nowrap',
+        flexShrink: 0,
+      }}
+    >
+      {copied ? 'Copied!' : 'Copy'}
+    </button>
+  )
+}
+
+function ReferenceCard({ card, person }) {
+  return (
+    <div style={{
+      background: card.style.bg,
+      borderLeft: `4px solid ${card.style.border}`,
+      borderRadius: 'var(--radius)',
+      padding: '16px 20px',
+      boxShadow: 'var(--shadow)',
+      border: `1px solid ${card.style.border}22`,
+    }}>
+      {/* Card type label */}
+      <div style={{
+        fontSize: 11,
+        fontWeight: 700,
+        textTransform: 'uppercase',
+        letterSpacing: '0.05em',
+        color: card.style.accent,
+        marginBottom: 4,
+      }}>
+        {card.label}
+      </div>
+
+      {/* Person name */}
+      <div style={{
+        fontSize: 15,
+        fontWeight: 600,
+        color: 'var(--slate)',
+        marginBottom: 10,
+      }}>
+        {person}
+      </div>
+
+      {/* Reference number with copy button */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        marginBottom: card.details || card.note ? 8 : 0,
+      }}>
+        <span style={{
+          fontFamily: "'SF Mono', 'Fira Code', 'Consolas', monospace",
+          fontSize: 18,
+          fontWeight: 600,
+          color: 'var(--navy)',
+          letterSpacing: '0.04em',
+          userSelect: 'all',
+          WebkitUserSelect: 'all',
+          lineHeight: 1.3,
+        }}>
+          {card.number}
+        </span>
+        <CopyButton text={card.number} />
+      </div>
+
+      {/* Extra details */}
+      {card.details && (
+        <div style={{
+          fontSize: 13,
+          color: 'var(--text-muted)',
+          lineHeight: 1.4,
+        }}>
+          {card.details}
+        </div>
+      )}
+
+      {/* Note */}
+      {card.note && (
+        <div style={{
+          fontSize: 12,
+          color: 'var(--text-muted)',
+          lineHeight: 1.4,
+          fontStyle: 'italic',
+        }}>
+          {card.note}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ReferenceNumbersSection() {
+  return (
+    <div style={{
+      padding: '32px 36px 40px',
+      borderTop: '2px solid var(--navy)',
+      background: '#f8fafc',
+    }}>
+      {/* Section header */}
+      <div style={{ marginBottom: 8 }}>
+        <h2 style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: 22,
+          fontWeight: 600,
+          color: 'var(--navy)',
+          margin: 0,
+        }}>
+          Key Reference Numbers
+        </h2>
+      </div>
+      <p style={{
+        fontSize: 13,
+        color: 'var(--text-muted)',
+        lineHeight: 1.5,
+        marginBottom: 28,
+      }}>
+        All key reference numbers in one place. Tap any number to copy it.
+      </p>
+
+      {REFERENCE_NUMBERS.map(section => (
+        <div key={section.section} style={{ marginBottom: 32 }}>
+          {/* Person section header */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            marginBottom: 16,
+            paddingBottom: 8,
+            borderBottom: '2px solid var(--navy)',
+          }}>
+            <span style={{ fontSize: 20 }}>{'\uD83D\uDCBC'}</span>
+            <h3 style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 18,
+              fontWeight: 600,
+              color: 'var(--navy)',
+              margin: 0,
+            }}>
+              {section.section}
+            </h3>
+          </div>
+
+          {/* Cards grid */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+            gap: 14,
+          }}>
+            {section.cards.map(card => (
+              <ReferenceCard
+                key={card.label}
+                card={card}
+                person={section.person}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function Documents() {
   return (
     <div>
@@ -216,6 +400,9 @@ export default function Documents() {
           )
         })}
       </div>
+
+      {/* Reference Numbers section */}
+      <ReferenceNumbersSection />
 
       {/* Add more note */}
       <div style={{

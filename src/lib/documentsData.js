@@ -1,10 +1,24 @@
 export const DOCUMENT_CATEGORIES = [
   {
     id: 'identity',
-    label: 'Identity Documents',
+    label: "Dad's Identity Documents",
     icon: '\uD83E\uDEAA',
     bg: '#ebf8ff',
     border: '#2b6cb0',
+  },
+  {
+    id: 'mum-identity',
+    label: "Mum's Identity Documents",
+    icon: '\uD83E\uDEAA',
+    bg: '#fef3f2',
+    border: '#b91c5c',
+  },
+  {
+    id: 'tell-us-once',
+    label: 'Tell Us Once',
+    icon: '\uD83D\uDCCB',
+    bg: '#f0f4f8',
+    border: '#4a5568',
   },
   {
     id: 'death-coroner',
@@ -55,6 +69,62 @@ export const DOCUMENTS = [
     fileType: 'image',
   },
   {
+    id: 'mum-passport',
+    category: 'mum-identity',
+    title: "Mum's Passport",
+    description: 'Passport No: 139682320 \u00b7 Place of Birth: Kingsbury',
+    filePath: '/documents/mum-passport.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'mum-licence-front',
+    category: 'mum-identity',
+    title: "Mum's Driving Licence (Front)",
+    description: 'Licence No: NUNN9455089JS9JL',
+    filePath: '/documents/mum-driving-licence-front.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'mum-licence-back',
+    category: 'mum-identity',
+    title: "Mum's Driving Licence (Back)",
+    description: 'Address confirmation side',
+    filePath: '/documents/mum-driving-licence-back.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'mum-licence-1976',
+    category: 'mum-identity',
+    title: "Mum's Driving Licence (Original 1976)",
+    description: 'Original paper licence from 1976 \u2014 kept for reference',
+    filePath: '/documents/mum-driving-licence-1976.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'mum-blue-badge-front',
+    category: 'mum-identity',
+    title: "Mum's Blue Badge (Front)",
+    description: 'Badge No: LEF4KA 0 0549Y0128 \u2014 needs to be returned to the issuing council',
+    filePath: '/documents/mum-blue-badge-front.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'mum-blue-badge-back',
+    category: 'mum-identity',
+    title: "Mum's Blue Badge (Back)",
+    description: 'Back of Blue Badge',
+    filePath: '/documents/mum-blue-badge-back.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'mum-tell-us-once',
+    category: 'tell-us-once',
+    title: 'Tell Us Once Reference',
+    description: 'Reference: NTUO BRVU 5ATF \u2014 this is the government service that notifies multiple departments of a death in one go (HMRC, DWP, Passport Office, DVLA, council, etc.)',
+    filePath: '/documents/mum-tell-us-once.jpeg',
+    fileType: 'image',
+  },
+  {
     id: 'death-cert',
     category: 'death-coroner',
     title: 'Interim Death Certificate',
@@ -85,5 +155,67 @@ export const DOCUMENTS = [
     description: "Plain-English summary of Mum\u2019s and Dad\u2019s wills, with actions and inheritance tax notes. Printable \u2014 handy for sharing with a solicitor.",
     filePath: '/documents/both-wills-summary.docx',
     fileType: 'docx',
+  },
+]
+
+export const REFERENCE_NUMBERS = [
+  {
+    section: "Mum's Reference Numbers",
+    person: 'Jennifer Susan Nunn',
+    cards: [
+      {
+        label: 'National Insurance Number',
+        number: 'YL 15 60 32 B',
+        note: 'Needed for: pension enquiries, HMRC, Tell Us Once',
+        style: { bg: '#f0fdf4', border: '#16a34a', accent: '#15803d' },
+      },
+      {
+        label: 'Passport',
+        number: '139682320',
+        details: 'Place of Birth: Kingsbury',
+        style: { bg: '#fdf2f8', border: '#9f1239', accent: '#881337' },
+      },
+      {
+        label: 'Driving Licence',
+        number: 'NUNN9455089JS9JL',
+        details: 'Vehicle Registration: JSN 713',
+        style: { bg: '#fff1f2', border: '#e11d48', accent: '#be123c' },
+      },
+      {
+        label: 'Blue Badge',
+        number: 'LEF4KA 0 0549Y0128',
+        note: 'Must be returned to issuing council',
+        style: { bg: '#eff6ff', border: '#2563eb', accent: '#1d4ed8' },
+      },
+      {
+        label: 'Tell Us Once Reference',
+        number: 'NTUO BRVU 5ATF',
+        note: 'Notifies: HMRC, DWP, Passport Office, DVLA, council tax, electoral register',
+        style: { bg: '#f3f4f6', border: '#6b7280', accent: '#4b5563' },
+      },
+    ],
+  },
+  {
+    section: "Dad's Reference Numbers",
+    person: 'Donald Anthony Nunn',
+    cards: [
+      {
+        label: 'National Insurance Number',
+        number: 'YK 40 17 32 B',
+        style: { bg: '#f0fdf4', border: '#16a34a', accent: '#15803d' },
+      },
+      {
+        label: 'Passport',
+        number: '139041604',
+        details: 'Place of Birth: Willesden',
+        style: { bg: '#fdf2f8', border: '#9f1239', accent: '#881337' },
+      },
+      {
+        label: 'Driving Licence',
+        number: 'NUNN9405048DA9DX',
+        details: 'Vehicle Registration: 4292DN',
+        style: { bg: '#fff1f2', border: '#e11d48', accent: '#be123c' },
+      },
+    ],
   },
 ]
